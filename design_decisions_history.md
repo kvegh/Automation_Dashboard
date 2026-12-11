@@ -1,0 +1,82 @@
+# Design decisions history
+
+This history was reconstructed on 2026-12-11 from published Git history and
+accessible retained user-request evidence. Request dates do not establish a
+successful deployment. Missing approval, timing and verification details are
+explicitly unknown. No original transcript or protected deployment values are
+required to use this document.
+
+## 2026-09-22 — Keep the ROI workload simple
+
+- **Request evidence:** retained user request dated 2026-09-22 21:56:42 CEST asked
+  for a task that reads system time, waits twenty minutes and reads time again,
+  and asked whether AAP would lose the connection. The full originating session
+  was unavailable during reconstruction; no later answer or connection test was
+  established from that request alone.
+- **Decision and reason:** use a simulated wait to generate runtime for an ROI
+  demonstration. This avoids needing a real maintenance workflow; measured runtime
+  is synthetic and cannot establish actual business savings.
+- **Implementation evidence:**
+  [62f7c502f617d5adc2d16b14bb41923d9ae33324](https://github.com/kvegh/Automation_Dashboard/commit/62f7c502f617d5adc2d16b14bb41923d9ae33324)
+  publishes the fact/debug/sleep implementation. Its commit time is 2026-11-01
+  20:17:06 CET (converted from the recorded offset).
+- **Limits:** no alternative workload evaluation or successful twenty-minute
+  connection test was found. Keep the existing behavior; variable durations,
+  randomized work or other workload features are not selected here.
+
+## 2026-11-01 — Give the demo its own public repository
+
+- **Approval evidence:** retained user request at 2026-11-01 20:16:48 CET explicitly
+  requested a public repository named `Automation_Dashboard` containing the ROI
+  playbook. The full original session was unavailable during reconstruction.
+- **Implemented outcome:**
+  [62f7c502f617d5adc2d16b14bb41923d9ae33324](https://github.com/kvegh/Automation_Dashboard/commit/62f7c502f617d5adc2d16b14bb41923d9ae33324)
+  creates the README and playbook. Its commit message states that the playbook was
+  moved out of the umbrella root, which should hold the index and submodule
+  pointers. The current umbrella references this repository as a submodule.
+- **Tradeoff:** a focused repository clarifies source ownership, but does not
+  include the platform configuration or protected target inputs. No separate
+  private Dashboard repository was identified in the accessible inventory.
+  This is a review finding, not a decision to create or rename repositories.
+- **Derived relationship:** the original README links the AutoDeploy
+  [`utils/tag_jts.yml` source](https://github.com/kvegh/aap_autodeploy_configascode/blob/0b45904490c3add374f4aef5f4a7c74a68b709ff/utils/tag_jts.yml).
+  Reading that source establishes label assignment to existing templates, not a
+  complete Dashboard deployment. No approval date for the labeling design was
+  recovered; its existence alone does not authorize running it now.
+
+## 2026-11-01 — Record automated setup as unfinished work
+
+- **Published intent:**
+  [b3b5bd5007974957d9acaf7aa5eccc3fc9af260c](https://github.com/kvegh/Automation_Dashboard/commit/b3b5bd5007974957d9acaf7aa5eccc3fc9af260c),
+  2026-11-01 20:37:59 CET, adds the TODO to automate all Dashboard setup in AAP.
+- **Actual outcome:** a README TODO was published; that commit adds no installer,
+  AAP configuration, schedules, protected input contract or acceptance tests.
+  The available history does not establish a chosen installation architecture,
+  approval for a particular implementation or a verified deployment.
+- **Pending:** clarify the target product/version and acceptance scope before
+  choosing an implementation. The older Automation Analytics wording is retained
+  as historical intent and is not proof of a specific currently deployed dashboard.
+  Consult version-matched official Red Hat documentation when work resumes.
+
+## 2026-12-11 — Keep continuation knowledge in owning repositories
+
+- **Approved direction:** the user selected repository documentation plus IaC and
+  established protected inputs as the continuation baseline, and authorized this
+  documentation review and publication. The 2026-12-11 confirmation also explicitly
+  includes missing decision histories. Exact approval time for this repository is
+  not independently established here.
+- **Boundary and rationale:** distill necessary project facts into the README and
+  this history so a fresh agent does not need chat restoration, the previous
+  Beads database or a shared database service. Beads remains the live task tracker;
+  its task ownership and existing holds still apply. This is not a database-removal
+  or service-change decision.
+- **Implemented documentation:** README now distinguishes the published synthetic
+  workload, external labeling dependency, missing setup inputs, existing setup
+  TODO, absent functional tests and unverified deployment/recreation. No executable
+  content, platform configuration or version metadata was changed. The relevant
+  documentation commit is recorded below after its creation.
+- **Validation scope:** source/history review and focused documentation checks
+  only. Historical template listings are insufficient to establish successful
+  execution, ingestion or ROI correctness. No AAP job, installation, deployment,
+  product formal review or fresh-agent recreation was run. Those outcomes remain
+  unknown and require their own authorized scope.

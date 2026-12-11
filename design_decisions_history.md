@@ -74,9 +74,17 @@ required to use this document.
   workload, external labeling dependency, missing setup inputs, existing setup
   TODO, absent functional tests and unverified deployment/recreation. No executable
   content, platform configuration or version metadata was changed. The relevant
-  documentation commit is recorded below after its creation.
+  documentation commit is recorded below.
 - **Validation scope:** source/history review and focused documentation checks
   only. Historical template listings are insufficient to establish successful
   execution, ingestion or ROI correctness. No AAP job, installation, deployment,
   product formal review or fresh-agent recreation was run. Those outcomes remain
   unknown and require their own authorized scope.
+
+### Documentation change reference
+
+[147e6c930d2bf461452bf395ac7b8f285cf0064a](https://github.com/kvegh/Automation_Dashboard/commit/147e6c930d2bf461452bf395ac7b8f285cf0064a),
+2026-12-11 18:17:53 CET, adds the continuation README and reconstructs this history.
+It changes documentation only; the two historical workload/setup-intent commits
+above remain the executable baseline and setup backlog evidence respectively.
+A follow-up documentation commit records this reference without modifying code.

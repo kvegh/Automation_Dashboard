@@ -88,3 +88,38 @@ required to use this document.
 It changes documentation only; the two historical workload/setup-intent commits
 above remain the executable baseline and setup backlog evidence respectively.
 A follow-up documentation commit records this reference without modifying code.
+
+
+## 2026-12-12 — Own the five simulated ROI templates as code
+
+- **User direction:** add the five existing simulated ROI jobs to CaC in the
+  Dashboard repository. Exact request time is unavailable; this record uses the
+  decision date in CET. Source delivery is distinct from live AAP application.
+- **Decision:** use the established CoP create-layout `aap-content` tree for the
+  shared SCM project, label and five templates. Retain descriptive names, unchanged
+  `roi_demo.yml`, main/update-on-launch policy, inherited EE/timeout, no surveys,
+  empty extra variables and fixed inventory/credential references.
+- **Protected boundary:** require the inventory and Machine credential names from
+  the caller's existing protected inputs. Do not export hosts or credential values,
+  create a private repository, select a new Vault source or duplicate definitions
+  in AutoDeploy. Existing target inventory, credentials, default EE and `Default`
+  organization are prerequisites. This trades fully bundled environment recreation
+  for the already established external protected-input ownership.
+- **Scope:** no catalog change, platform installation, Dashboard ingestion setup,
+  schedule registration or ROI job launch. The older broad automated-setup TODO is
+  only partially fulfilled: reusable job definitions now exist; the remaining
+  Dashboard product setup and catalog wiring remain unverified and unimplemented.
+- **Implementation:** first numeric source version 0.0.1. The source change adds
+  only declarative content, generic input examples and a read-only CoP-reader test;
+  it leaves the simulated workload unchanged. Commit reference follows publication.
+- **Selection:** the existing CoP roles wrap certified controller modules and
+  already support the needed objects. A custom exporter/importer or new collection
+  provides no needed capability here. Current official AAP 2.7 gateway-authentication
+  guidance was consulted; this change adds no authentication implementation or
+  deployer migration.
+- **Verification:** actual CoP reader 4.13.1 with core 2.20.10 parsed the whole tree
+  and rendered five fixture scenarios, network disabled, zero changes. Workload
+  syntax check and strict production lint passed. The host lint launcher initially
+  lacked its Ansible import; the existing Python 3.12 entry point resolved it without
+  installation. No APME, live apply/reapply, fresh deployment or ROI run occurred.
+  Formal review acceptance and deployed functionality are not established.

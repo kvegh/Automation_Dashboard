@@ -1,102 +1,127 @@
 # Automation Dashboard
 
-Usage statistics and return on investment (ROI) demo data for Red Hat Ansible
-Automation Platform (AAP). This repository supplies a simulated maintenance
-playbook; the dashboard and its AAP configuration are separate from this code.
+Synthetic job runtime data for Red Hat Ansible Automation Platform (AAP).
+Source version: **0.0.1** ([VERSION](VERSION)). This repository owns the simulated
+workload and its five AAP job-template definitions. It does not install the
+Dashboard product or configure ingestion, ROI assumptions or subscriptions.
 
-## Current state
+## Workload and templates
 
-The executable baseline is [roi_demo.yml](roi_demo.yml), introduced in
-[62f7c50](https://github.com/kvegh/Automation_Dashboard/commit/62f7c502f617d5adc2d16b14bb41923d9ae33324).
-It gathers facts, prints the start time, runs `sleep 1200` on each selected host,
-refreshes the time fact and prints completion. It performs no maintenance or
-business workflow. The twenty-minute wait deliberately produces runtime data;
-it does not measure time saved by real automation.
+[roi_demo.yml](roi_demo.yml) gathers facts, prints the start time, runs
+`sleep 1200` on every selected host, refreshes the time fact and prints completion.
+It performs no maintenance. The twenty-minute runtime is synthetic and cannot
+establish actual time savings. The original workload remains unchanged.
 
-There is no application server, dashboard installer, AAP configuration export,
-collection requirements file, release/version metadata or automated functional
-test in this repository. No release version is established. Source publication
-and historical references to job templates do not establish a working dashboard,
-recent successful runs, ingested data or correct ROI calculations. Those outcomes
-remain unverified by this repository review (2026-12-11).
+The [aap-content](aap-content) CoP filetree creates the `Automation Dashboard`
+SCM project, the `sim-roi` label and these five templates:
 
-Read [design_decisions_history.md](design_decisions_history.md) for the original
-scope, evidence, open setup work and the distinction between requests and outcomes.
+- Patch RHEL Servers - simroi
+- Deploy Application Updates - simroi
+- Security Compliance Scan - simroi
+- Database Backup - simroi
+- Firewall Rule Update - simroi
 
-## Interfaces and related ownership
+Every template uses `roi_demo.yml` with the same inventory and Machine credential.
+They inherit the platform's default execution environment and timeout (`0`), have
+no survey or extra variables, and do not prompt for inventory, credential, variables
+or limit. Names distinguish the demo activity; workloads are identical. The SCM
+project uses this repository's `main` branch, cleans on update and updates on launch,
+as in the inspected configuration. Pin `scm_branch` to an approved revision when
+promoting an immutable baseline; that is a deliberate change to the current policy.
 
-Several job templates can use the same `roi_demo.yml` under different descriptive
-names to make a varied demo activity list. Their task execution is identical;
-the playbook has no runtime parameter or per-template workload variation.
+## Configuration as code
 
-The original grouping reference is
-[`utils/tag_jts.yml` in aap_autodeploy_configascode](https://github.com/kvegh/aap_autodeploy_configascode/blob/0b45904490c3add374f4aef5f4a7c74a68b709ff/utils/tag_jts.yml).
-That historical utility assigns the generic `sim-roi` label to five simulated
-maintenance job templates. It manages labels on existing templates; it does not
-create those templates or configure dashboard installation, data collection or
-ROI assumptions. Its controller settings and authentication are external inputs.
-This is an ownership/reference link, not an instruction to run that legacy
-utility unchanged or evidence of current certified-content compatibility.
+The content uses the existing AutoDeploy CoP **create** filetree layout and
+`controller_projects`, `controller_labels` and `controller_templates` interfaces.
+The implementation uses the established `infra.aap_configuration_extended`
+filetree reader (4.13.1) and `infra.aap_configuration` dispatcher (4.11.1), which
+wraps the certified `ansible.controller` modules (4.8.11 in the existing deployer).
+No custom module, API importer or additional execution environment is required.
+The pinned CoP reader was checked against these definitions. Select a gateway-
+authenticated collection/runtime baseline compatible with the target AAP; the
+[AAP 2.7 CaC documentation](https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.7/configure-set_up_automation_environment_for_casc)
+requires gateway authentication. This source change does not migrate the deployer
+or claim a new certified-runtime acceptance.
 
-The [AAP-advanced-features umbrella](https://github.com/kvegh/AAP-advanced-features)
-indexes this repository as a submodule. The executable demo belongs here; an
-umbrella checkout alone does not supply missing dashboard setup. AAP provisioning
-and configuration belong to the [AutoDeploy project](https://github.com/kvegh/aap-autodeploy-configascode),
-whose current README and protected configuration rules govern that work.
-No Dashboard-specific private companion was identified in the accessible
-repository inventory during this review; none was created.
+Prerequisites in the selected target:
 
-## Setup and use prerequisites
+| Input / prerequisite | Purpose |
+| --- | --- |
+| Organization `Default` | Owns the project, label and templates. |
+| `dashboard_roi_inventory` | Required name of an existing, approved test inventory. |
+| `dashboard_roi_machine_credential` | Required name of an existing Machine credential for those hosts. |
+| Default execution environment | Must gather facts and run `sleep` on the test hosts. |
+| Existing CaC gateway authentication and TLS trust | Supplied by the caller through its approved protected mechanism. |
 
-There is no complete repository-based deployment procedure yet. Before an
-otherwise authorized demo launch, identify the target AAP version, source project
-and revision, execution environment, inventory and host limit, machine credential,
-job timeout, template names/labels and schedule or launch count. Obtain the actual
-values through the owning project's existing protected configuration and approved
-credential mechanism. Keep hostnames, usernames and credentials out of this public
-repository; do not select a new credential source implicitly.
+Supply the two `dashboard_roi_*` names through the caller's existing protected
+configuration. [examples/roi_inputs.yml](examples/roi_inputs.yml) shows generic
+values only. Missing variables fail when template definitions are rendered;
+there is no fallback to another inventory or credential. Inventory hosts, account
+names, connection settings and credential secrets are external prerequisites;
+this tree neither creates nor exports them. Do not copy real values into this
+public repository or select a new Vault credential source implicitly.
 
-The playbook targets `all` hosts in the selected inventory. Use an explicitly
-approved test inventory and host limit. Targets must support Ansible fact gathering
-and the `sleep` command. Each selected host waits for 1,200 seconds, in addition to
-connection and fact-gathering overhead; the job timeout and available execution
-capacity must accommodate this. There is no evidence here resolving the original
-question about connection survival for every target/runtime combination.
+To import with the existing CoP caller:
 
-After the platform is configured and a launch is authorized, a job template points
-to `roi_demo.yml`. Confirm its inventory, limit, credentials and timeout before
-launching it. Decide which analytics/dashboard product and version is actually in
-use before configuring data collection: the original README referred to Automation
-Analytics, while dashboard setup remained a TODO. Consult the official documentation
-for that target, for example [AAP 2.7 dashboard release information](https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.7/whats_new-new_features_and_enhancements)
-when evaluating AAP 2.7. This link does not select or verify the deployed version.
+1. Load the protected input variables and established gateway credentials.
+2. Set `dir_orgs_vars` to this checkout's `aap-content` directory and
+   `controller_configuration_filetree_read_layout: create`.
+3. Run `infra.aap_configuration_extended.filetree_read`, then
+   `infra.aap_configuration.dispatch`. Keep `aap_configuration_secure_logging: true`
+   and TLS verification enabled. The standard dispatch order creates labels and
+   synchronizes the project before creating the job templates.
+4. Check the completed CaC job and object relationships. Reapply on an authorized
+   test target to establish idempotency before claiming recreation works.
 
-## Verification and continuation
+For AutoDeploy catalog integration, the owning source is
+`kvegh/Automation_Dashboard`, content directory `aap-content`. Keep definitions here;
+an existing catalog entry should reference this tree instead of duplicating it.
+The catalog caller must supply the required protected inputs. Catalog registration
+and its protected-input wiring were not changed or deployed by this source work.
+No Dashboard-specific private companion exists in the inspected repository inventory;
+none was created.
 
-With an existing Ansible installation, a non-executing syntax check is:
+An import creates definitions only. It launches no ROI jobs and defines no schedules.
+It does not delete or disable any schedules already present on a target. Existing
+schedule decisions and unrelated objects remain outside this tree's ownership.
+Launching the workload needs separate target/host-limit approval and enough capacity
+for twenty minutes plus connection/fact overhead; inherited timeout must permit it.
+
+## Verification
+
+The focused reader test exercises the actual CoP file discovery and variable
+rendering without contacting AAP. With the versions above already available:
 
 ```sh
+ansible-playbook -i localhost, tests/read_cac.yml
 ansible-playbook --syntax-check -i localhost, roi_demo.yml
+ansible-lint --offline --profile production --strict .
 ```
 
-This only checks playbook syntax. A representative functional check, after a
-separately authorized launch, must establish successful execution on the intended
-test host, start/completion output and the expected wait, then confirm that the
-selected analytics/dashboard receives the matching job and groups it as intended.
-ROI acceptance also needs documented manual-effort/cost assumptions; simulated
-runtime alone cannot establish savings. No automated command for this deployed
-workflow exists yet, and no functional/recreation test ran in this documentation
-review. Dashboard functionality and repository-only recreation remain unverified.
+[tests/read_cac.yml](tests/read_cac.yml) is one integration check with five template
+scenarios. It checks the complete project/label/template set, rendered fixture
+references, unchanged launch behavior and absence of credential/schedule definitions.
+Its generic fixture requires no credential. These checks do not run the synthetic
+workload or test the Dashboard UI, data ingestion or ROI calculation.
 
-The existing TODO, added in
-[b3b5bd5](https://github.com/kvegh/Automation_Dashboard/commit/b3b5bd5007974957d9acaf7aa5eccc3fc9af260c),
-is to **automate all Dashboard setup in AAP**. The next safe step is to clarify the
-intended product/version, configuration ownership, protected inputs and acceptance
-scope before implementing that TODO. No installation design, deployment, workload
-expansion or formal review is approved by this continuation document. Read the
-current repository instructions and current task state before resuming; historical
-requests are evidence, not reusable operational permission.
+On 2026-12-12, the reader test passed with zero changes in the existing AutoDeploy EE
+(ansible-core 2.20.10, CoP reader 4.13.1), network disabled and source read-only.
+The unchanged workload passed syntax checking in that EE. Strict production lint
+passed for all six YAML files, with no findings, using the existing Python 3.12
+entry point and ansible-lint 26.8.0. A broken default lint launcher was resolved by
+using that already-installed entry point; no dependency was installed. These are
+source checks, not formal review acceptance. APME and a live apply/reapply were not
+run. No new ROI job ran, and deployed behavior is unverified for this revision.
 
-Project knowledge is maintained in the owning Git repositories and established
-protected inputs. Restoring old chats, a previous task database or a shared database
-service is not a prerequisite for understanding or continuing this project.
+A separately authorized functional test must apply/reapply to the approved test
+AAP, verify all five templates and their actual dependencies, run a representative
+job to completion on an approved host, and confirm matching activity in the selected
+analytics/Dashboard product. Check the expected start/completion output and runtime.
+The full Dashboard ingestion/ROI workflow has no automated functional test here;
+repository-only recreation and savings calculations remain unverified.
+
+Read [design_decisions_history.md](design_decisions_history.md) for historical intent,
+source decisions and verification limits. AAP provisioning belongs to
+[AutoDeploy](https://github.com/kvegh/aap-autodeploy-configascode). The older
+[AutoDeploy labeling utility](https://github.com/kvegh/aap_autodeploy_configascode/blob/0b45904490c3add374f4aef5f4a7c74a68b709ff/utils/tag_jts.yml)
+only labeled existing templates; this repository now owns their reusable definitions.

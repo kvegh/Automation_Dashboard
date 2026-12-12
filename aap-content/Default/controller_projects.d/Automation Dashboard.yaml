@@ -1,0 +1,16 @@
+---
+# AutoDeploy/CoP create-layout content tree. Authentication belongs to its caller.
+controller_projects:
+  - name: Automation Dashboard
+    description: Usage statistics and ROI reporting for AAP
+    organization: Default
+    scm_type: git
+    scm_url: https://github.com/kvegh/Automation_Dashboard.git
+    scm_branch: main
+    scm_clean: true
+    scm_delete_on_update: false
+    scm_track_submodules: false
+    scm_update_on_launch: true
+    scm_update_cache_timeout: 0
+    allow_override: false
+    update_project: true

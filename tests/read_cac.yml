@@ -1,0 +1,49 @@
+---
+- name: Validate ROI content with the real CoP filetree reader without contacting AAP
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    dir_orgs_vars: "{{ playbook_dir }}/../aap-content"
+    controller_configuration_filetree_read_layout: create
+    # Fixture values are deliberately unrelated to real deployment inputs.
+    dashboard_roi_inventory: Fixture ROI inventory
+    dashboard_roi_machine_credential: Fixture ROI machine credential
+  tasks:
+    - name: Read the Dashboard content tree
+      ansible.builtin.include_role:
+        name: infra.aap_configuration_extended.filetree_read
+
+    - name: Confirm the complete definition and dependency set was discovered
+      ansible.builtin.assert:
+        that:
+          - controller_projects | length == 1
+          - controller_projects[0].name == 'Automation Dashboard'
+          - controller_projects[0].scm_update_on_launch
+          - controller_labels | length == 1
+          - controller_labels[0].name == 'sim-roi'
+          - controller_templates | length == 5
+          - controller_templates | map(attribute='name') | unique | length == 5
+          - controller_schedules | default([]) | length == 0
+          - controller_credentials | default([]) | length == 0
+
+    - name: Confirm references render without launch prompts or extra workload behavior
+      ansible.builtin.assert:
+        that:
+          - item.project == controller_projects[0].name
+          - item.inventory == dashboard_roi_inventory
+          - item.credentials == [dashboard_roi_machine_credential]
+          - item.playbook == 'roi_demo.yml'
+          - item.labels == ['sim-roi']
+          - item.extra_vars == {}
+          - not item.survey_enabled
+          - not item.ask_inventory_on_launch
+          - not item.ask_credential_on_launch
+          - not item.ask_variables_on_launch
+          - not item.ask_limit_on_launch
+          - not item.become_enabled
+          - not item.allow_simultaneous
+          - item.timeout == 0
+      loop: "{{ controller_templates }}"
+      loop_control:
+        label: "{{ item.name }}"

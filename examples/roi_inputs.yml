@@ -1,0 +1,4 @@
+---
+# Generic references only. Supply actual values through existing protected inputs.
+dashboard_roi_inventory: Example ROI test inventory
+dashboard_roi_machine_credential: Example ROI test machine credential

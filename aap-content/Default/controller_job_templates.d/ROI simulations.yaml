@@ -1,0 +1,114 @@
+---
+# Preserve the existing shared workload. Required external references prevent
+# silently selecting an unrelated inventory or machine credential.
+controller_templates:
+  - name: Patch RHEL Servers - simroi
+    organization: Default
+    project: Automation Dashboard
+    playbook: roi_demo.yml
+    job_type: run
+    inventory: "{{ dashboard_roi_inventory | mandatory }}"
+    credentials:
+      - "{{ dashboard_roi_machine_credential | mandatory }}"
+    labels:
+      - sim-roi
+    forks: 0
+    limit: ''
+    verbosity: 0
+    extra_vars: {}
+    timeout: 0
+    survey_enabled: false
+    become_enabled: false
+    allow_simultaneous: false
+    ask_inventory_on_launch: false
+    ask_credential_on_launch: false
+    ask_variables_on_launch: false
+    ask_limit_on_launch: false
+  - name: Deploy Application Updates - simroi
+    organization: Default
+    project: Automation Dashboard
+    playbook: roi_demo.yml
+    job_type: run
+    inventory: "{{ dashboard_roi_inventory | mandatory }}"
+    credentials:
+      - "{{ dashboard_roi_machine_credential | mandatory }}"
+    labels:
+      - sim-roi
+    forks: 0
+    limit: ''
+    verbosity: 0
+    extra_vars: {}
+    timeout: 0
+    survey_enabled: false
+    become_enabled: false
+    allow_simultaneous: false
+    ask_inventory_on_launch: false
+    ask_credential_on_launch: false
+    ask_variables_on_launch: false
+    ask_limit_on_launch: false
+  - name: Security Compliance Scan - simroi
+    organization: Default
+    project: Automation Dashboard
+    playbook: roi_demo.yml
+    job_type: run
+    inventory: "{{ dashboard_roi_inventory | mandatory }}"
+    credentials:
+      - "{{ dashboard_roi_machine_credential | mandatory }}"
+    labels:
+      - sim-roi
+    forks: 0
+    limit: ''
+    verbosity: 0
+    extra_vars: {}
+    timeout: 0
+    survey_enabled: false
+    become_enabled: false
+    allow_simultaneous: false
+    ask_inventory_on_launch: false
+    ask_credential_on_launch: false
+    ask_variables_on_launch: false
+    ask_limit_on_launch: false
+  - name: Database Backup - simroi
+    organization: Default
+    project: Automation Dashboard
+    playbook: roi_demo.yml
+    job_type: run
+    inventory: "{{ dashboard_roi_inventory | mandatory }}"
+    credentials:
+      - "{{ dashboard_roi_machine_credential | mandatory }}"
+    labels:
+      - sim-roi
+    forks: 0
+    limit: ''
+    verbosity: 0
+    extra_vars: {}
+    timeout: 0
+    survey_enabled: false
+    become_enabled: false
+    allow_simultaneous: false
+    ask_inventory_on_launch: false
+    ask_credential_on_launch: false
+    ask_variables_on_launch: false
+    ask_limit_on_launch: false
+  - name: Firewall Rule Update - simroi
+    organization: Default
+    project: Automation Dashboard
+    playbook: roi_demo.yml
+    job_type: run
+    inventory: "{{ dashboard_roi_inventory | mandatory }}"
+    credentials:
+      - "{{ dashboard_roi_machine_credential | mandatory }}"
+    labels:
+      - sim-roi
+    forks: 0
+    limit: ''
+    verbosity: 0
+    extra_vars: {}
+    timeout: 0
+    survey_enabled: false
+    become_enabled: false
+    allow_simultaneous: false
+    ask_inventory_on_launch: false
+    ask_credential_on_launch: false
+    ask_variables_on_launch: false
+    ask_limit_on_launch: false

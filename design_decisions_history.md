@@ -123,3 +123,11 @@ A follow-up documentation commit records this reference without modifying code.
   lacked its Ansible import; the existing Python 3.12 entry point resolved it without
   installation. No APME, live apply/reapply, fresh deployment or ROI run occurred.
   Formal review acceptance and deployed functionality are not established.
+
+### ROI CaC implementation reference
+
+[0520c76102e7188a8512ce746722970c781e1cdf](https://github.com/kvegh/Automation_Dashboard/commit/0520c76102e7188a8512ce746722970c781e1cdf)
+contains source version 0.0.1, the three content definitions, fixture reader test
+and associated README. This follow-up records the implementation reference without
+changing that source. Publication is distinct from live application; live validation
+remains outside the source-delivery scope.

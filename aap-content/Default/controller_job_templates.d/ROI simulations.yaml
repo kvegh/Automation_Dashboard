@@ -11,7 +11,8 @@ controller_templates:
     credentials:
       - "{{ dashboard_roi_machine_credential | mandatory }}"
     labels:
-      - sim-roi
+      - automation_dashboard
+      - sim_roi
     forks: 0
     limit: ''
     verbosity: 0
@@ -33,7 +34,8 @@ controller_templates:
     credentials:
       - "{{ dashboard_roi_machine_credential | mandatory }}"
     labels:
-      - sim-roi
+      - automation_dashboard
+      - sim_roi
     forks: 0
     limit: ''
     verbosity: 0
@@ -55,7 +57,8 @@ controller_templates:
     credentials:
       - "{{ dashboard_roi_machine_credential | mandatory }}"
     labels:
-      - sim-roi
+      - automation_dashboard
+      - sim_roi
     forks: 0
     limit: ''
     verbosity: 0
@@ -77,7 +80,8 @@ controller_templates:
     credentials:
       - "{{ dashboard_roi_machine_credential | mandatory }}"
     labels:
-      - sim-roi
+      - automation_dashboard
+      - sim_roi
     forks: 0
     limit: ''
     verbosity: 0
@@ -99,7 +103,8 @@ controller_templates:
     credentials:
       - "{{ dashboard_roi_machine_credential | mandatory }}"
     labels:
-      - sim-roi
+      - automation_dashboard
+      - sim_roi
     forks: 0
     limit: ''
     verbosity: 0

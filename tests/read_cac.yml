@@ -20,8 +20,8 @@
           - controller_projects | length == 1
           - controller_projects[0].name == 'Automation Dashboard'
           - controller_projects[0].scm_update_on_launch
-          - controller_labels | length == 1
-          - controller_labels[0].name == 'sim-roi'
+          - controller_labels | length == 2
+          - controller_labels | map(attribute='name') | sort == ['automation_dashboard', 'sim_roi']
           - controller_templates | length == 5
           - controller_templates | map(attribute='name') | unique | length == 5
           - controller_schedules | default([]) | length == 0
@@ -34,7 +34,7 @@
           - item.inventory == dashboard_roi_inventory
           - item.credentials == [dashboard_roi_machine_credential]
           - item.playbook == 'roi_demo.yml'
-          - item.labels == ['sim-roi']
+          - item.labels == ['automation_dashboard', 'sim_roi']
           - item.extra_vars == {}
           - not item.survey_enabled
           - not item.ask_inventory_on_launch

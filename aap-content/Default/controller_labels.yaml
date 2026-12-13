@@ -1,4 +1,6 @@
 ---
 controller_labels:
-  - name: sim-roi
+  - name: automation_dashboard
+    organization: Default
+  - name: sim_roi
     organization: Default

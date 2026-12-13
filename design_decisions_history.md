@@ -131,3 +131,33 @@ contains source version 0.0.1, the three content definitions, fixture reader tes
 and associated README. This follow-up records the implementation reference without
 changing that source. Publication is distinct from live application; live validation
 remains outside the source-delivery scope.
+
+
+## 2026-12-13 — Separate project and synthetic-workload labels
+
+- **User direction:** replace old project label names with the selected names on
+  job templates, workflow job templates, inventories and schedules. Specifically
+  keep `sim_roi` beside `automation_dashboard` only on the job templates and
+  schedules that create the simulated workload. This supersedes `sim-roi`.
+- **Decision:** declare both labels and attach exactly those two names to all
+  five owned `roi_demo.yml` templates. `sim_roi` is not an inventory or workflow
+  classification. Preserve workload code, template names, references, launch
+  prompts, timeouts, source policy and schedule enabled/recurrence settings.
+- **Schedule ownership:** existing matching schedules receive label associations
+  through the caller's label-only rollout. This source adds no schedule definitions,
+  recurrence policy, schedule activation or ROI job execution.
+- **Implementation:** source patch 0.0.2. The existing real CoP-reader test now
+  checks the two declared labels and the exact two-label set on every template.
+  Source commit is pending the coordinating agent's serialized publication.
+- **Source verification:** real CoP reader 4.13.1 passed 107 tasks, zero changes
+  and failures, on existing native ansible-core 2.16.19/Python 3.12.14. Workload
+  syntax passed. Strict offline production lint 26.8.0 passed all six YAML files
+  with no findings. The first reader command lacked its explicit installed
+  collection search path; selecting the existing pinned directory fixed discovery
+  without installing anything. Check completion recorded 2026-12-13 10:39:55 CET;
+  exact check completion times were not retained.
+- **Status:** serialized publication and the coordinated main/test-target
+  label-only application remain pending. No AAP label/schedule/workload was changed
+  by these checks. No Dashboard product deployment, data ingestion or ROI functional
+  acceptance is implied by label changes.
+- **Recorded:** 2026-12-13 10:38:39 CET; exact user-message time is unavailable.

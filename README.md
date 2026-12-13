@@ -1,7 +1,7 @@
 # Automation Dashboard
 
 Synthetic job runtime data for Red Hat Ansible Automation Platform (AAP).
-Source version: **0.0.1** ([VERSION](VERSION)). This repository owns the simulated
+Source version: **0.0.2** ([VERSION](VERSION)). This repository owns the simulated
 workload and its five AAP job-template definitions. It does not install the
 Dashboard product or configure ingestion, ROI assumptions or subscriptions.
 
@@ -13,7 +13,7 @@ It performs no maintenance. The twenty-minute runtime is synthetic and cannot
 establish actual time savings. The original workload remains unchanged.
 
 The [aap-content](aap-content) CoP filetree creates the `Automation Dashboard`
-SCM project, the `sim-roi` label and these five templates:
+SCM project, the `automation_dashboard` and `sim_roi` labels, and these five templates:
 
 - Patch RHEL Servers - simroi
 - Deploy Application Updates - simroi
@@ -28,6 +28,26 @@ or limit. Names distinguish the demo activity; workloads are identical. The SCM
 project uses this repository's `main` branch, cleans on update and updates on launch,
 as in the inspected configuration. Pin `scm_branch` to an approved revision when
 promoting an immutable baseline; that is a deliberate change to the current policy.
+
+## Project and simulated-workload labels
+
+Use `automation_dashboard` on this project's label-capable AAP objects. The
+additional `sim_roi` label belongs only on job templates that run the synthetic
+workload and on their existing schedules. All five templates above qualify.
+It supersedes the former `sim-roi` spelling. Do not attach `sim_roi` to inventories,
+workflow templates or unrelated project content; SCM Project objects do not
+support Controller labels.
+
+The caller's label-only rollout must also synchronize existing schedules of the
+five synthetic templates. This tree creates no schedules and supplies no schedule
+recurrence or enablement change. Preserve every existing schedule's enabled state,
+recurrence and other launch settings. The five template definitions carry both
+labels; the schedule associations are applied through the existing caller rather
+than inventing duplicate schedule definitions here.
+
+The user approved this naming and scope on 2026-12-13. Source definitions and
+the real CoP-reader check pass for version 0.0.2. The coordinated live rollout
+and independent readback remain pending; this is not deployed acceptance.
 
 ## Configuration as code
 
@@ -119,6 +139,15 @@ job to completion on an approved host, and confirm matching activity in the sele
 analytics/Dashboard product. Check the expected start/completion output and runtime.
 The full Dashboard ingestion/ROI workflow has no automated functional test here;
 repository-only recreation and savings calculations remain unverified.
+
+For label patch 0.0.2, the updated real CoP-reader test passed 107 tasks with zero
+changes/failures using the existing native ansible-core 2.16.19, Python 3.12.14 and
+reader 4.13.1. The unchanged workload passed syntax checking. Strict offline
+production lint with ansible-lint 26.8.0 passed all six YAML files with no findings.
+The initial reader invocation omitted the existing pinned collection directory;
+selecting that directory resolved role discovery without installing dependencies.
+These source checks do not qualify a new AAP execution-environment baseline.
+No AAP labels, schedule settings or workloads were changed by these checks.
 
 Read [design_decisions_history.md](design_decisions_history.md) for historical intent,
 source decisions and verification limits. AAP provisioning belongs to

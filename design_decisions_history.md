@@ -148,7 +148,7 @@ remains outside the source-delivery scope.
   recurrence policy, schedule activation or ROI job execution.
 - **Implementation:** source patch 0.0.2. The existing real CoP-reader test now
   checks the two declared labels and the exact two-label set on every template.
-  Source commit is pending the coordinating agent's serialized publication.
+  Label CaC implementation: `c46bc8297116bf422465b5fdd8d475d5ae66e6ad`.
 - **Source verification:** real CoP reader 4.13.1 passed 107 tasks, zero changes
   and failures, on existing native ansible-core 2.16.19/Python 3.12.14. Workload
   syntax passed. Strict offline production lint 26.8.0 passed all six YAML files
